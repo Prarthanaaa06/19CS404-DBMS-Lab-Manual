@@ -105,43 +105,105 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
+Insert a customer with CustomerID 301, Name Michael Jordan, Address 123 Maple St, City Chicago, and ZipCode 60616 into the Customers table.
+
+For example:
+
+Test Result SELECT * FROM Customers WHERE CustomerID = 301; CustomerID Name Address City ZipCode
 
 ```sql
--- Paste your SQL code below for Question 1
+INSERT INTO Customers (CustomerID, Name, Address, City, Zipcode)
+VALUES (301, 'Michael Jordan', '123 Maple St', 'Chicago', 60616);
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1229" height="328" alt="image" src="https://github.com/user-attachments/assets/cf2a90da-0250-47f2-8c89-fb5758e4f782" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+Create a table named Orders with the following constraints:
+OrderID as INTEGER should be the primary key.
+OrderDate as DATE should be not NULL.
+CustomerID as INTEGER should be a foreign key referencing Customers(CustomerID).
+For example:
+
+Test	Result
+INSERT INTO Customers (CustomerID, FirstName, LastName, Email) VALUES (1, 'Alice', 'Johnson', 'alice.johnson@example.com');
+INSERT INTO Orders (OrderID, OrderDate, CustomerID) VALUES (1, '2024-08-01', 1);
+select * from orders;
 
 ```sql
--- Paste your SQL code below for Question 2
+CREATE TABLE Orders(
+OrderID INTEGER PRIMARY KEY,
+OrderDate DATE NOT NULL,
+CustomerID INTEGER,
+FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="811" height="387" alt="image" src="https://github.com/user-attachments/assets/b61ea78a-fc80-4a8f-9229-1b9e8f349b37" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+Write a SQL Query for inserting the below values in the table Customers
+
+ID               NAME             AGE  ADDRESS     SALARY      
+---------------  ---------------  ---  ----------  ----------  
+1                Ramesh           32   Ahmedabad   2000
+2                Khilan           25   Delhi       1500
+3                Kaushik          23   Kota        2000
+ 
+
+For example:
+
+Test	Result
+SELECT * FROM Customers;
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+1           Ramesh      32          Ahmedabad   2000
+2           Khilan      25          Delhi       1500
+3           Kaushik     23          Kota        2000
+
 
 ```sql
--- Paste your SQL code below for Question 3
+INSERT INTO Customers(ID, NAME, AGE, ADDRESS, SALARY) VALUES
+(1,'Ramesh', 32, 'Ahmedabad', 2000 ),
+(2, 'Khilan',25, 'Delhi',1500),
+(3, 'Kaushik',23, 'Kota', 2000);
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="816" height="366" alt="image" src="https://github.com/user-attachments/assets/0afb6aca-425d-4322-948e-d535c93a2fca" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write an SQL query to add two new columns, designation and net_salary, to the table Companies. The designation column should have a data type of varchar(50), and the net_salary column should have a data type of number.
+
+ 
+
+ 
+
+For example:
+
+Test	Result
+pragma table_info('Companies');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          int         0                       0
+1           name        varchar(50  0                       0
+2           address     text        0                       0
+3           email       varchar(50  0                       0
+4           phone       varchar(10  0                       0
+5           designatio  varchar(50  0                       0
+6           net_salary  number      0                       0
+
 
 ```sql
 -- Paste your SQL code below for Question 4
