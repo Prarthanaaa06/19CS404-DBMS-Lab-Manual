@@ -46,52 +46,121 @@ Used to retrieve records from a table.
 SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
---
--- Paste Question 1 here
+--Change the supplier name to upper case where contact person contains ' Singh' in suppliers table.
+
+name               type
+-----------------  ---------------
+supplier_id        INT
+supplier_name      VARCHAR(100)
+contact_person     VARCHAR(100)
+phone_number       VARCHAR(20)
+email              VARCHAR(100)
+address            VARCHAR(250)
+For example:
+
+Test	Result
+select changes();
+changes()
+-----------------
+2
+
 
 ```sql
--- Paste your SQL code below for Question 1
+UPDATE suppliers 
+SET supplier_name = UPPER(supplier_name)
+WHERE contact_person LIKE '%Singh%';
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="837" height="238" alt="image" src="https://github.com/user-attachments/assets/fa50fa51-e880-43a8-8ab4-0008cb49b76a" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+Write a SQL statement to update the product_name as 'Grapefruit' whose product_id is 4 in the products table.
+
+products table
+
+---------------
+product_id
+product_name
+category_id
+availability
 
 ```sql
--- Paste your SQL code below for Question 2
+UPDATE products
+SET product_name = 'Grapefruit'
+WHERE product_id = 4;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="787" height="157" alt="image" src="https://github.com/user-attachments/assets/e8c799d7-afe2-457b-b187-8565b0d15dfd" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+Update the reorder level to 40 pieces for all products belonging to the 'Grocery' category in the products table.
+
+PRODUCTS TABLE
+
+name               type
+-----------------  ---------------
+product_id         INT
+product_name       VARCHAR(100)
+category           VARCHAR(50)
+cost_price         DECIMAL(10,2)
+sell_price         DECIMAL(10,2)
+reorder_lvl        INT
+quantity           INT
+supplier_id        INT
+For example:
+
+Test	Result
+select changes();
+changes()
+-----------------
+4
+
 
 ```sql
--- Paste your SQL code below for Question 3
+UPDATE products
+SET reorder_lvl = 40
+WHERE category = 'Grocery';
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="852" height="287" alt="image" src="https://github.com/user-attachments/assets/34293c1d-8fca-4969-86bb-43cae4000dec" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL statement to Update the address to '58 Lakeview, Magnolia' where supplier ID is 5 in the suppliers table.
+
+Suppliers Table 
+
+name               type
+-----------------  ---------------
+supplier_id        INT
+supplier_name      VARCHAR(100)
+contact_person     VARCHAR(100)
+phone_number       VARCHAR(20)
+email              VARCHAR(100)
+address            VARCHAR(250)
+For example:
 
 ```sql
--- Paste your SQL code below for Question 4
+UPDATE suppliers
+SET address = '58 Lakeview, Magnolia'
+WHERE supplier_id = 5;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="853" height="267" alt="image" src="https://github.com/user-attachments/assets/0db98891-f8e9-470d-9ccb-b4b93bfa2ca5" />
+
 
 **Question 5**
 ---
