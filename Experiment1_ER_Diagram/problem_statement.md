@@ -22,7 +22,8 @@ FlexiFit Gym wants a database to manage its members, trainers, and fitness progr
 - Payments tracked for memberships and sessions.
 
 ### ER Diagram:
-<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/e407861f-a48b-4909-a6d5-aff7a3b756f4" />
+<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/23f02a44-4cab-495c-b449-9d4ca0869af5" />
+
 
 ### Entities and Attributes
 
@@ -75,8 +76,8 @@ The Central Library wants to manage book lending and cultural events.
 - Overdue fines apply for late returns.
 
 ### ER Diagram:
-*Paste or attach your diagram here*  
-![ER Diagram](er_diagram_library.png)
+
+<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/5dc2c25c-1c65-4b74-b204-442096432b25" />
 
 ### Entities and Attributes
 
@@ -134,7 +135,8 @@ A popular restaurant wants to manage reservations, orders, and billing.
 
 ### ER Diagram:
 
-<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/2e91200a-404c-49de-b0a1-dd9c90ac5b74" />
+<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/13cf2703-89ba-4041-b4d2-b39c05546f40" />
+
 
 ### Entities and Attributes
 
