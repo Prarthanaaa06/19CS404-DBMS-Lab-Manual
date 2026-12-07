@@ -164,75 +164,197 @@ WHERE supplier_id = 5;
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to Delete customers from 'customer' table where 'GRADE' is odd.
+
+Sample table: Customer
+
++-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
+|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
++-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
+| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
+| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
+| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
+For example:
+
+Test	Result
+select changes();
+changes()
+----------
+14
+
 
 ```sql
--- Paste your SQL code below for Question 5
+DELETE FROM Customer 
+WHERE (GRADE % 2 !=0);
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="817" height="511" alt="image" src="https://github.com/user-attachments/assets/9cb4fe90-e7d7-4568-aa6d-cff8670e5301" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query to Delete all Doctors whose Specialization is either 'Pediatrics' or 'Cardiology' and Last Name is Brown.
+
+Sample table: Doctors
+
+attributes : doctor_id, first_name, last_name, specialization
+For example:
+
+Test	Result
+SELECT * FROM doctors;
+doctor_id   first_name  last_name   specialization
+----------  ----------  ----------  --------------
+1           John        Smith       Cardiology
+2           Emily       Johnson     Orthopedics
+3           Michael     Brown       Pediatrics
+doctor_id   first_name  last_name   specialization
+----------  ----------  ----------  --------------
+1           John        Smith       Cardiology
+2           Emily       Johnson     Orthopedics
 
 ```sql
--- Paste your SQL code below for Question 6
+DELETE FROM Doctors
+WHERE (specialization = 'Pediatrics' OR specialization = 'Cardiology')
+AND last_name = 'Brown';
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="827" height="721" alt="image" src="https://github.com/user-attachments/assets/507c6417-da6b-47bf-ade9-7ba2a088d5b3" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to classify value2 in the Calculations table as 'Small', 'Medium', or 'Large' based on whether it is less than 10, between 10 and 50, or greater than 50, respectively.
+
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          INTEGER     0                       1
+1           value1      REAL        0                       0
+2           value2      REAL        0                       0
+3           base        INTEGER     0                       0
+4           exponent    INTEGER     0                       0
+5           number      REAL        0                       0
+6           decimal     REAL        0                       0
+ 
+
+For example:
+
+Result
+id          value2      size_category
+----------  ----------  -------------
+1           2.0         Small
+2           5.0         Small
+3           7.0         Small
+4           9.0         Small
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT 
+id,
+value2,
+CASE
+WHEN value2 <10 THEN 'Small'
+WHEN value2 BETWEEN 10 AND 50 THEN 'Medium'
+ELSE 'Large'
+END AS size_category
+FROM Calculations;
+
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="825" height="592" alt="image" src="https://github.com/user-attachments/assets/c2f6f644-5ab2-4b2b-b157-27f0cb8f58b0" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write a SQL statement to Display names and city of salesman, who belongs to the city of London or Rome.
+
+                                                                Inventory.db
+
+Inventory database
+
+For example:
+
+Result
+name        city
+----------  ----------
+Pit Alex    London
+Paul Adam   Rome
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT name, city
+FROM salesman
+WHERE city IN ('London','Rome');
+
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="803" height="447" alt="image" src="https://github.com/user-attachments/assets/2f727cb3-4145-47e7-9919-e1aa4b8ca7d8" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write a query to list all products that have a discounted price greater than $100. Return product_id, original_price, discount_percentage, and discounted_price.
+
+Sample table: Products
+
+product_id | original_price | discount_percentage
+
+-----------------------------------------------------------
+
+"101" "50" "0.1"
+
+"102" "150" "0.15"
+
+"103" "200" "0.2"
+
+"104" "300" "0.25"
+
+ 
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT 
+product_id, original_price, discount_percentage,
+original_price *(1-discount_percentage ) AS discounted_price
+FROM Products
+WHERE discounted_price > 100;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="816" height="376" alt="image" src="https://github.com/user-attachments/assets/5317972c-ae08-41aa-8e6f-5e52d53ff696" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write a SQL query to List all the details of employees those name is atleast four characters and third character must be ‘r’.
+
+Table name: emp
+
+name        type
+----------  ----------
+empno       INT
+ename       VARCHAR(100)
+job         VARCHAR(50)
+mgr         INT
+hiredate    DATE
+sal         DECIMAL(10,2)
+comm        DECIMAL(10,2)
+deptno      INT
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT *
+FROM emp
+WHERE ename LIKE '__r_%';
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="822" height="468" alt="image" src="https://github.com/user-attachments/assets/37067519-c7ff-43d4-8657-25468b967887" />
+
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
